@@ -162,7 +162,7 @@ function postPage(p, t, all) {
       <nav class="mt-10 border-t border-slate-200 pt-8" aria-label="${attr(t.related)}">
         <h2 class="font-serif text-xl font-semibold text-navy">${esc(t.related)}</h2>
         <ul class="mt-4 space-y-3">${rel.map((x) => `
-          <li><a href="blog/${x.slug}" class="text-brass-dark hover:underline">${esc(x.title)}</a> <span class="text-xs text-slate-500">· ${esc(x.category)}</span></li>`).join('')}
+          <li><a href="${t.url}${x.slug}" class="text-brass-dark hover:underline">${esc(x.title)}</a> <span class="text-xs text-slate-500">· ${esc(x.category)}</span></li>`).join('')}
         </ul>
       </nav>
 ` : '';
@@ -185,7 +185,7 @@ function postPage(p, t, all) {
   <main>
     <section class="bg-navy py-14 sm:py-20">
       <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        <a href="blog/" class="text-sm font-semibold text-brass hover:underline">← ${esc(t.back)}</a>
+        <a href="${t.url}" class="text-sm font-semibold text-brass hover:underline">← ${esc(t.back)}</a>
         <p class="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-brass">${esc(p.category)}</p>
         <h1 class="mt-3 font-serif text-3xl sm:text-4xl font-semibold leading-snug text-white">${esc(p.title)}</h1>
         <p class="mt-5 text-sm text-slate-300">${esc(t.byline)} ${esc(AUTHOR[p.lang])} · ${dates}</p>
@@ -237,9 +237,9 @@ function indexPage(posts, t, lang) {
   const cards = posts.length ? posts.map((p) => `
           <li class="border-t border-slate-200 py-8">
             <p class="text-xs font-bold uppercase tracking-[0.2em] text-brass">${esc(p.category)} · <time datetime="${p.date}" class="normal-case tracking-normal text-slate-500">${t.fmt(p.date)}</time></p>
-            <h2 class="mt-3 font-serif text-2xl font-semibold leading-snug text-navy"><a href="blog/${p.slug}" class="hover:text-brass-dark">${esc(p.title)}</a></h2>
+            <h2 class="mt-3 font-serif text-2xl font-semibold leading-snug text-navy"><a href="${t.url}${p.slug}" class="hover:text-brass-dark">${esc(p.title)}</a></h2>
             <p class="mt-3 leading-relaxed text-slate-600">${esc(p.description)}</p>
-            <a href="blog/${p.slug}" class="mt-4 inline-block text-sm font-semibold text-brass-dark hover:underline">${esc(t.read)} →</a>
+            <a href="${t.url}${p.slug}" class="mt-4 inline-block text-sm font-semibold text-brass-dark hover:underline">${esc(t.read)} →</a>
           </li>`).join('') : `\n          <li class="border-t border-slate-200 py-8 text-slate-500">${esc(t.empty)}</li>`;
   return `${head({ t, title: t.indexTitle, description: t.indexDesc, url: t.url, type: 'website', jsonld, alt: pair('/blog/') })}
 <body data-page="blog" class="bg-white text-slate-700 antialiased font-sans">

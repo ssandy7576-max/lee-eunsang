@@ -33,11 +33,13 @@ const AUTHOR = { ko: '이은상, EA', en: 'Eunsang Lee, EA' };
 const T = {
   ko: {
     base: '/ko/', dir: 'ko/blog', url: '/ko/blog/', htmlLang: 'ko', locale: 'ko_KR',
-    indexTitle: '세무 소식 · 블로그 | 브레아 세무사 이은상',
-    indexDesc: 'IRS와 캘리포니아 주정부 발표 중 꼭 알아야 할 세무 소식을 연방 세무사(EA) 이은상이 한국어로 정리합니다.',
+    indexTitle: '미국 세금 소식 · 블로그 | 브레아 세무사 이은상',
+    postSuffix: '미국 세금 · 이은상 세무사',
+    indexDesc: '미국 세금보고·절세·IRS 문제 해결에 꼭 필요한 IRS와 캘리포니아 주정부 발표를 연방 세무사(EA) 이은상이 한국어로 정리합니다.',
     indexH1: '세무 소식',
     indexIntro: 'IRS와 캘리포니아 주정부(FTB) 발표 중 많은 분께 도움이 되는 내용을 골라, 연방 세무사가 핵심과 확인할 점을 정리합니다.',
     feedTitle: '이은상 세무사 세무 소식 | LEE EUNSANG TAX',
+    related: '함께 보면 좋은 글',
     read: '자세히 보기', back: '세무 소식 목록', byline: '글', published: '게시', updated: '수정', source: '출처',
     empty: '곧 첫 글이 올라옵니다.',
     ctaH: '내 상황에 해당되는지 궁금하신가요?',
@@ -50,10 +52,12 @@ const T = {
   en: {
     base: '/', dir: 'blog', url: '/blog/', htmlLang: 'en', locale: 'en_US',
     indexTitle: 'Tax News & Insights | LEE EUNSANG TAX, Brea, CA',
+    postSuffix: 'Tax News · LEE EUNSANG TAX',
     indexDesc: 'Key IRS and California tax updates, explained by Eunsang Lee, EA, an Enrolled Agent in Brea, CA.',
     indexH1: 'Tax News & Insights',
     indexIntro: 'Selected IRS and California FTB announcements, with what they mean and what to check, from an Enrolled Agent.',
     feedTitle: 'Tax News & Insights | LEE EUNSANG TAX',
+    related: 'Related articles',
     read: 'Read more', back: 'All articles', byline: 'By', published: 'Published', updated: 'Updated', source: 'Source',
     empty: 'The first article is coming soon.',
     ctaH: 'Wondering whether this applies to you?',
@@ -126,26 +130,55 @@ ${JSON.stringify(jsonld, null, 2).replace(/^/gm, '  ')}
 </head>`;
 }
 
-const publisher = { '@type': 'ProfessionalService', name: 'Lee Eunsang Tax LLC', url: SITE + '/', telephone: '+1-714-482-7903' };
+const publisher = {
+  '@type': 'ProfessionalService', '@id': SITE + '/#business', name: 'Lee Eunsang Tax LLC', alternateName: '이은상 세무사',
+  url: SITE + '/', telephone: '+1-714-482-7903',
+  address: { '@type': 'PostalAddress', addressLocality: 'Brea', addressRegion: 'CA', addressCountry: 'US' },
+};
+const KNOWS = ['U.S. individual tax returns', 'Business tax returns', 'Tax planning', 'IRS notices and tax resolution', 'California tax', 'Bookkeeping and payroll'];
 const person = (lang) => ({
   '@type': 'Person', name: lang === 'ko' ? '이은상' : 'Eunsang Lee', alternateName: lang === 'ko' ? 'Eunsang Lee' : '이은상',
-  jobTitle: 'Enrolled Agent', url: SITE + (lang === 'ko' ? '/ko/about' : '/about'),
+  '@id': SITE + '/about#eunsang-lee', jobTitle: 'Enrolled Agent', url: SITE + (lang === 'ko' ? '/ko/about' : '/about'),
+  worksFor: { '@id': SITE + '/#business' }, knowsAbout: KNOWS,
 });
 
-function postPage(p, t) {
+// Up to 3 related posts: same category first, then the newest others
+function relatedFor(p, all) {
+  const others = all.filter((x) => x.slug !== p.slug);
+  return [...others.filter((x) => x.category === p.category), ...others.filter((x) => x.category !== p.category)].slice(0, 3);
+}
+
+function postPage(p, t, all) {
   const url = `${t.url}${p.slug}`;
-  const jsonld = {
+  const crumbs = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'LEE EUNSANG TAX', item: SITE + t.base },
+      { '@type': 'ListItem', position: 2, name: t.indexH1, item: SITE + t.url },
+      { '@type': 'ListItem', position: 3, name: p.title, item: SITE + url },
+    ],
+  };
+  const rel = relatedFor(p, all);
+  const relHtml = rel.length ? `
+      <nav class="mt-10 border-t border-slate-200 pt-8" aria-label="${attr(t.related)}">
+        <h2 class="font-serif text-xl font-semibold text-navy">${esc(t.related)}</h2>
+        <ul class="mt-4 space-y-3">${rel.map((x) => `
+          <li><a href="blog/${x.slug}" class="text-brass-dark hover:underline">${esc(x.title)}</a> <span class="text-xs text-slate-500">· ${esc(x.category)}</span></li>`).join('')}
+        </ul>
+      </nav>
+` : '';
+  const article = {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description,
     inLanguage: t.htmlLang, datePublished: p.date, dateModified: p.updated || p.date, url: SITE + url,
     mainEntityOfPage: SITE + url, image: SITE + '/images/profile.jpg', articleSection: p.category,
     author: person(p.lang), publisher,
     ...(p.source ? { isBasedOn: p.source.url } : {}),
   };
+  const jsonld = [article, crumbs];
   const extra = `  <meta property="article:published_time" content="${p.date}" />\n` +
     (p.updated ? `  <meta property="article:modified_time" content="${p.updated}" />\n` : '');
   const dates = `<time datetime="${p.date}">${t.published} ${t.fmt(p.date)}</time>` +
     (p.updated ? ` · <time datetime="${p.updated}">${t.updated} ${t.fmt(p.updated)}</time>` : '');
-  return `${head({ t, title: `${p.title} | ${t.indexH1} · LEE EUNSANG TAX`, description: p.description, url, type: 'article', jsonld, extra, alt: pair('/blog/' + p.slug) })}
+  return `${head({ t, title: `${p.title} | ${t.postSuffix}`, description: p.description, url, type: 'article', jsonld, extra, alt: pair('/blog/' + p.slug) })}
 <body data-page="blog" class="bg-white text-slate-700 antialiased font-sans">
   <div id="site-header"></div>
 
@@ -175,7 +208,7 @@ ${p.source ? `
       </div>
 
       <p class="mt-8 border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-500">${esc(t.disclaimer)}</p>
-    </article>
+${relHtml}    </article>
 
     <section class="bg-navy-deep py-14 sm:py-16">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
@@ -281,7 +314,7 @@ for (const lang of ['ko', 'en']) {
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
   for (const p of posts) {
-    fs.writeFileSync(path.join(outDir, p.slug + '.html'), postPage(p, t));
+    fs.writeFileSync(path.join(outDir, p.slug + '.html'), postPage(p, t, posts));
     sitemapUrls.push({ loc: SITE + t.url + p.slug, lastmod: p.updated || p.date, priority: '0.6' });
     console.log(`${t.dir}/${p.slug}.html  ${p.date}  ${p.title}`);
   }

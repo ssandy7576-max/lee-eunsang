@@ -1,27 +1,9 @@
-# Search engines and AI *search/answer* assistants: allowed (they cite and link to this site).
+# Search engines and AI assistants: allowed.
+# AI crawlers are allowed so AI assistants (ChatGPT, Claude, Gemini, Apple, Meta AI) can read and cite this site's tax content.
 User-agent: *
 Allow: /
 
-# AI *training* crawlers: opted out (content is not used to train AI models).
-# These crawlers honor robots.txt voluntarily; this does not affect Google/Bing search ranking.
-User-agent: GPTBot
-Disallow: /
-
-User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
-User-agent: Applebot-Extended
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
-
-User-agent: Meta-ExternalAgent
-Disallow: /
-
+# Blocked: aggressive crawler with no search or AI-assistant benefit for this site.
 User-agent: Bytespider
 Disallow: /
 

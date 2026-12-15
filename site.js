@@ -10,7 +10,7 @@
 /* ---------- Link targets (edit here only) ---------- */
 const LINKS = {
   portal: 'https://leeeunsangtax.tidyflow.com/login', // Tidyflow client portal login
-  kakao: 'https://pf.kakao.com/_mxbVFX/chat', // KakaoTalk channel "이은상 세무사" (search ID leeeunsangtax)
+  kakao: 'https://pf.kakao.com/_GxozDX/chat', // KakaoTalk channel "이은상 세무사" (search ID leeeunsangtax)
   upload: 'contact', // TODO: client portal upload URL. Until then, goes to the inquiry form.
 };
 

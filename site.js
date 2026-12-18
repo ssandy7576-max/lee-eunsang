@@ -61,12 +61,15 @@ const KO = {
   read_more: '자세히 보기',
   btn_contact: '상담 문의',
   btn_consult: '상담 신청하기',
+  btn_kakao: '카카오톡 상담',
 
   /* footer */
   ft_firm: '회사명',
   ft_loc_h: '위치',
   ft_loc: "캘리포니아 브레아 · 요바린다, 풀러튼, 플라센티아, 부에나파크, 애너하임, 어바인, 라하브라, 다이아몬드바 및 미국 전역",
   ft_phone_h: '전화',
+  ft_kakao_h: '카카오톡',
+  ft_kakao: '카카오톡 상담하기',
   ft_web: '웹사이트',
   ft_menu: '메뉴',
 
@@ -598,6 +601,7 @@ function renderFooter() {
             <div><dt class="font-semibold text-white" data-i18n="ft_firm">Firm</dt><dd>Lee Eunsang Tax LLC</dd></div>
             <div><dt class="font-semibold text-white" data-i18n="ft_loc_h">Location</dt><dd data-i18n="ft_loc">Brea, CA · Serving Yorba Linda, Fullerton, Placentia, Buena Park, Anaheim, Irvine, La Habra, Diamond Bar and nationwide</dd></div>
             <div><dt class="font-semibold text-white" data-i18n="ft_phone_h">Phone</dt><dd><a href="tel:+17144827903" class="text-brass hover:underline">(714) 482-7903</a></dd></div>
+            <div><dt class="font-semibold text-white" data-i18n="ft_kakao_h">KakaoTalk</dt><dd><a data-link="kakao" href="#" class="text-brass hover:underline" data-i18n="ft_kakao">Chat with us on KakaoTalk</a></dd></div>
             <div><dt class="font-semibold text-white" data-i18n="ft_web">Website</dt><dd><a href="https://www.leeeunsangtax.com/" class="text-brass hover:underline">leeeunsangtax.com</a></dd></div>
           </dl>
         </div>

@@ -5,8 +5,16 @@
     <link>https://www.leeeunsangtax.com/ko/blog/</link>
     <description>미국 세금보고·절세·IRS 문제 해결에 꼭 필요한 IRS와 캘리포니아 주정부 발표를 연방 세무사(EA) 이은상이 한국어로 정리합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.leeeunsangtax.com/ko/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>한국 아파트 월세를 받고 있는데, 미국 세금보고에 넣어야 하나요?</title>
+      <link>https://www.leeeunsangtax.com/ko/blog/korea-rental-income-us-tax-return-worldwide-income-fbar</link>
+      <guid isPermaLink="true">https://www.leeeunsangtax.com/ko/blog/korea-rental-income-us-tax-return-worldwide-income-fbar</guid>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <category>세금신고</category>
+      <description>미국 시민권자와 거주자(resident alien)는 한국에서 받은 월세와 이자도 전 세계 소득(worldwide income)으로 미국에 신고합니다. 한국에 낸 세금 처리(Form 1116), 한국 계좌 FBAR 보고, 준비 서류를 IRS 안내 기준으로 정리했습니다.</description>
+    </item>
     <item>
       <title>IRS에서 '압류 예고' 편지가 왔는데, 바로 계좌가 막히나요? LT11과 Letter 1058의 30일 기한</title>
       <link>https://www.leeeunsangtax.com/ko/blog/irs-final-notice-intent-to-levy-cp504-lt11-cdp-hearing</link>
@@ -158,14 +166,6 @@
       <pubDate>Mon, 02 Nov 2026 16:00:00 GMT</pubDate>
       <category>새 세법</category>
       <description>2025~2028년에 적용되는 새 연방 공제 4가지는 항목별 공제를 하지 않아도 받을 수 있지만 조건이 까다롭습니다. 금액, 소득 기준, 공통 요건과 연말 전에 확인할 점을 연방 세무사가 정리했습니다.</description>
-    </item>
-    <item>
-      <title>사업주 연말 절세: 장비·차량 구입과 100% 보너스 감가상각, Section 179 (2026)</title>
-      <link>https://www.leeeunsangtax.com/ko/blog/year-end-equipment-depreciation-2026</link>
-      <guid isPermaLink="true">https://www.leeeunsangtax.com/ko/blog/year-end-equipment-depreciation-2026</guid>
-      <pubDate>Mon, 02 Nov 2026 16:00:00 GMT</pubDate>
-      <category>사업자 절세</category>
-      <description>올해 사업용 장비나 차량을 살 계획이라면 12월 31일 전에 사업에 사용하기 시작했는지가 올해 공제를 좌우합니다. 2026년 Section 179 한도, 영구화된 100% 보너스 감가상각, 캘리포니아와의 차이를 연방 세무사가 정리했습니다.</description>
     </item>
   </channel>
 </rss>

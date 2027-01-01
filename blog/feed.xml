@@ -5,8 +5,16 @@
     <link>https://www.leeeunsangtax.com/blog/</link>
     <description>Key IRS and California tax updates, explained by Eunsang Lee, EA, an Enrolled Agent in Brea, CA.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.leeeunsangtax.com/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>I Collect Rent on an Apartment in Korea. Does It Go on My U.S. Tax Return?</title>
+      <link>https://www.leeeunsangtax.com/blog/korea-rental-income-us-tax-return-worldwide-income-fbar</link>
+      <guid isPermaLink="true">https://www.leeeunsangtax.com/blog/korea-rental-income-us-tax-return-worldwide-income-fbar</guid>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <category>Tax Returns</category>
+      <description>U.S. citizens and resident aliens report income from Korea, such as rent and interest, as worldwide income. How to handle Korean tax paid (Form 1116), when a Korean bank account must be reported on an FBAR, and what to gather, based on IRS guidance.</description>
+    </item>
     <item>
       <title>I Got an IRS Notice of Intent to Levy. Will My Bank Account Be Frozen? The 30-Day Deadline on LT11 and Letter 1058</title>
       <link>https://www.leeeunsangtax.com/blog/irs-final-notice-intent-to-levy-cp504-lt11-cdp-hearing</link>
@@ -158,14 +166,6 @@
       <pubDate>Mon, 02 Nov 2026 16:00:00 GMT</pubDate>
       <category>New Tax Law</category>
       <description>The four new federal deductions for 2025 through 2028 are available even if you take the standard deduction, but the rules are strict. Amounts, income limits, common requirements and year-end checks, explained by an Enrolled Agent in Brea, CA.</description>
-    </item>
-    <item>
-      <title>Year-End Tax Planning for Business Owners: Equipment, Vehicles, 100% Bonus Depreciation and Section 179 (2026)</title>
-      <link>https://www.leeeunsangtax.com/blog/year-end-equipment-depreciation-2026</link>
-      <guid isPermaLink="true">https://www.leeeunsangtax.com/blog/year-end-equipment-depreciation-2026</guid>
-      <pubDate>Mon, 02 Nov 2026 16:00:00 GMT</pubDate>
-      <category>Business Tax Planning</category>
-      <description>If you plan to buy business equipment or a vehicle, placing it in service by December 31 decides whether you deduct it this year. 2026 Section 179 limits, permanent 100% bonus depreciation, and how California differs, explained by an Enrolled Agent in Brea, CA.</description>
     </item>
   </channel>
 </rss>
